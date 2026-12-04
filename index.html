@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sahana 💕</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg,#190c36,#641b71,#e45b9b);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+#effects {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 55px 15px;
+}
+
+h1 {
+    font-size: clamp(34px,7vw,65px);
+    color: #ffe5a8;
+    text-shadow: 0 0 20px #ff77cc;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff80cf; }
+    to { text-shadow: 0 0 35px #ffd700; }
+}
+
+.subtitle {
+    font-size: 21px;
+    margin: 20px 0;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    margin: 10px;
+    border-radius: 30px;
+    background: linear-gradient(45deg,#ff5caa,#ffc45c);
+    color: #40113f;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff80d0;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#startScreen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle,#8a267b,#190c36);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+#startScreen h1 {
+    margin-bottom: 25px;
+}
+
+#mainContent {
+    display: none;
+}
+
+.balloon {
+    position: fixed;
+    bottom: -150px;
+    font-size: 55px;
+    animation: fly 9s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes fly {
+    0% { transform: translateY(0) rotate(-10deg); }
+    100% { transform: translateY(-125vh) rotate(15deg); }
+}
+
+.cake {
+    font-size: 110px;
+    margin: 30px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.candle {
+    display: inline-block;
+    font-size: 35px;
+    animation: glow 1s infinite alternate;
+}
+
+.message {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px;
+    border: 1px solid #ffd5ed;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    font-size: 19px;
+    line-height: 1.8;
+    box-shadow: 0 0 25px #ff5cb5;
+}
+
+#typing {
+    min-height: 65px;
+    color: #ffe3a9;
+}
+
+.gallery {
+    margin: 35px auto;
+    max-width: 700px;
+    padding: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    max-width: 320px;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 4px solid #ffd5ed;
+    box-shadow: 0 0 25px #ff77cc;
+    margin-top: 20px;
+}
+
+.upload {
+    margin: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,.12);
+    border-radius: 15px;
+}
+
+input[type=file] {
+    max-width: 100%;
+}
+
+footer {
+    padding: 30px 10px;
+    color: #ffe3b4;
+    font-size: 18px;
+}
+
+.hidden {
+    display: none;
+}
+
+.heart {
+    display: inline-block;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.4); }
+}
+
+
+/* ✨ EXTRA MAGIC: custom cursor, sparkle trail and interactive effects */
+@media (pointer: fine) {
+  body, button, input { cursor: none; }
+}
+#magicCursor {
+  position: fixed; left: 0; top: 0; width: 22px; height: 22px;
+  border: 2px solid #ffe5a8; border-radius: 50%;
+  pointer-events: none; z-index: 9999; transform: translate(-50%,-50%);
+  box-shadow: 0 0 12px #ff8bd4, 0 0 25px #ffd700;
+  transition: width .18s, height .18s, background .18s;
+}
+#magicCursor.hover {
+  width: 38px; height: 38px; background: rgba(255,190,225,.2);
+}
+.cursor-spark, .click-heart {
+  position: fixed; pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%); animation: sparklePop .8s ease-out forwards;
+}
+.cursor-spark { color: #fff1a8; font-size: 15px; }
+.click-heart { color: #ffb5df; font-size: 23px; }
+@keyframes sparklePop {
+  0% { opacity: 1; transform: translate(-50%,-50%) scale(.5) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-50%,-90px) scale(1.5) rotate(35deg); }
+}
+.twinkle {
+  position: fixed; pointer-events: none; z-index: 1;
+  animation: twinkleFloat 5s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px #fff);
+}
+@keyframes twinkleFloat {
+  0%,100% { opacity: .25; transform: translateY(0) scale(.7) rotate(0); }
+  50% { opacity: 1; transform: translateY(-25px) scale(1.25) rotate(25deg); }
+}
+.message, .gallery img, .cake {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.message:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 0 25px #ff5cb5, 0 0 45px rgba(255,215,0,.25);
+}
+.gallery img:hover { transform: scale(1.04) rotate(-1deg); }
+button { position: relative; overflow: hidden; }
+button::after {
+  content: ""; position: absolute; inset: -50%;
+  background: linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55),transparent 60%);
+  transform: translateX(-120%) rotate(10deg); transition: transform .65s;
+}
+button:hover::after { transform: translateX(120%) rotate(10deg); }
+#surpriseText {
+  color: #ffe5a8; font-size: clamp(20px,4vw,30px);
+  margin: 18px auto; min-height: 38px;
+  text-shadow: 0 0 15px #ff80cf;
+}
+@media (pointer: coarse) {
+  #magicCursor { display: none; }
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="effects"></canvas>
+
+<!-- Opening Screen -->
+<div id="startScreen">
+    <h1>🎀 A Special Day 🎀</h1>
+    <p class="subtitle">Someone very special was born tomorrow... ❤️</p>
+    <button onclick="startBirthday()">Open Your Surprise 🎁</button>
+</div>
+
+<!-- Main Birthday Website -->
+<div id="mainContent">
+
+<div class="container">
+
+<h1>🎂 Happy Birthday 🎂</h1>
+
+<h1 id="sisterName">My Lovely Sister ❤️</h1>
+
+<p class="subtitle">
+Today is all about you, Princess! 👑
+</p>
+
+<div class="cake">
+🎂
+</div>
+
+<div class="candle">🕯️ 🕯️ 🕯️</div>
+
+<h2>Make a Wish! ✨</h2>
+<div id="surpriseText">You are loved more than words can say! 💗</div>
+
+<div class="message">
+    <h2>💖 Dear Sister 💖</h2>
+    <p id="typing"></p>
+    <p>
+    You are my happiness, my best friend
+    and my forever favourite person.
+    </p>
+    <p>
+    May your life always be filled with
+    love, success, laughter and happiness.
+    </p>
+    <h2>Love You Forever! ❤️</h2>
+</div>
+
+<h2>📸 Beautiful Memories</h2>
+
+<div class="gallery">
+    <p>Add your sister's beautiful photo here!</p>
+
+    <div class="upload">
+        <input type="file" id="photoUpload" accept="image/*">
+    </div>
+
+    <img id="sisterPhoto"
+         src="saa.jpeg"
+         alt="Sister's Birthday Photo"
+         style=>
+</div>
+
+<h2>🎉 Let's Celebrate! 🎉</h2>
+
+<button onclick="fireworks()">Start Fireworks 🎆</button>
+<button onclick="burstConfetti(); showSweetSurprise()">Celebrate 🎊</button>
+<button onclick="toggleMusic()" id="musicButton">Play Birthday Music 🎵</button>
+
+<div class="message">
+    <h2>One Special Promise </h2>
+    <p>
+    No matter where life takes us,
+    I will always be there for you.
+    Keep smiling and shining like a star.
+    </p>
+    <h2>Happy Birthday Once Again! 💝</h2>
+</div>
+
+</div>
+
+<footer>
+    Made With ❤️ By Your Loving Brother
+    <p>Forever Your Biggest Supporter 🥰</p>
+</footer>
+
+</div>
+
+<script>
+
+// PERSONALIZE YOUR SISTER'S NAME HERE
+const sisterName = "Sahana";
+
+// Opening birthday surprise
+function startBirthday() {
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+
+    document.getElementById("sisterName").innerText =
+        sisterName + " ❤️";
+
+    typeMessage();
+    createBalloons();
+    fireworks();
+    burstConfetti();
+}
+
+// Typewriter animation
+const wish =
+"Dear Sister, you are one of the most precious gifts in my life. Thank you for every smile, every memory and every moment. May all your dreams come true! ❤️";
+
+let letter = 0;
+
+function typeMessage() {
+    if (letter < wish.length) {
+        document.getElementById("typing").innerHTML +=
+            wish.charAt(letter);
+        letter++;
+        setTimeout(typeMessage, 55);
+    }
+}
+
+// Floating balloons
+function createBalloons() {
+    const balloons = ["🎈","🎈","💗","🎈","💜"];
+
+    for(let i=0; i<18; i++) {
+        let balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.innerText =
+            balloons[Math.floor(Math.random()*balloons.length)];
+
+        balloon.style.left = Math.random()*100 + "vw";
+        balloon.style.animationDuration =
+            (6+Math.random()*7) + "s";
+        balloon.style.animationDelay =
+            Math.random()*6 + "s";
+
+        document.body.appendChild(balloon);
+    }
+}
+
+// Canvas fireworks and confetti
+const canvas = document.getElementById("effects");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let particles = [];
+
+function burstConfetti() {
+    for(let i=0; i<180; i++) {
+        particles.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height*.6,
+            vx: (Math.random()-.5)*8,
+            vy: Math.random()*-7-2,
+            size: Math.random()*7+3,
+            life: 130,
+            color: `hsl(${Math.random()*360},100%,65%)`
+        });
+    }
+}
+
+function fireworks() {
+    for(let j=0; j<5; j++) {
+        let x = Math.random()*canvas.width;
+        let y = Math.random()*canvas.height*.5;
+
+        for(let i=0; i<45; i++) {
+            let angle = Math.random()*Math.PI*2;
+            let speed = Math.random()*5+2;
+
+            particles.push({
+                x:x,
+                y:y,
+                vx:Math.cos(angle)*speed,
+                vy:Math.sin(angle)*speed,
+                size:Math.random()*4+2,
+                life:90,
+                color:`hsl(${Math.random()*360},100%,65%)`
+            });
+        }
+    }
+}
+
+function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,index)=>{
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .035;
+        p.life--;
+
+        ctx.globalAlpha = Math.max(0,p.life/130);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+
+        if(p.life<=0) particles.splice(index,1);
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+}
+animate();
+
+// Sister photo upload
+document.getElementById("photoUpload").addEventListener("change",function(e){
+    const file = e.target.files[0];
+
+    if(file) {
+        const image = document.getElementById("sisterPhoto");
+        image.src = URL.createObjectURL(file);
+        image.style.display = "inline-block";
+    }
+});
+
+// Original gentle synthesized birthday tune
+let audioContext;
+let musicTimer;
+let playing = false;
+let noteIndex = 0;
+
+const melody = [
+    [523.25, .35], [523.25, .35],
+    [587.33, .7], [523.25, .7],
+    [698.46, .7], [659.25, 1],
+    [523.25, .35], [523.25, .35],
+    [587.33, .7], [523.25, .7],
+    [783.99, .7], [698.46, 1]
+];
+
+function playNote() {
+    if(!playing) return;
+
+    if(!audioContext) return;
+
+    const [frequency,duration] = melody[noteIndex];
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.12,audioContext.currentTime+.04);
+    gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+duration);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+duration);
+
+    noteIndex = (noteIndex+1)%melody.length;
+
+    musicTimer = setTimeout(playNote,duration*1000);
+}
+
+async function toggleMusic() {
+    const btn = document.getElementById("musicButton");
+
+    if(!playing) {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if(!AudioContextClass) {
+            alert("Audio is not supported in this browser.");
+            return;
+        }
+
+        audioContext = audioContext || new AudioContextClass();
+        await audioContext.resume();
+
+        playing = true;
+        btn.innerText = "Pause Music ⏸️";
+        playNote();
+    } else {
+        playing = false;
+        clearTimeout(musicTimer);
+        btn.innerText = "Play Birthday Music 🎵";
+    }
+}
+
+
+// ✨ Custom glowing cursor and sparkle trail (disabled on touch screens)
+const magicCursor = document.createElement("div");
+magicCursor.id = "magicCursor";
+document.body.appendChild(magicCursor);
+
+if (window.matchMedia("(pointer: fine)").matches) {
+  let lastSpark = 0;
+  document.addEventListener("mousemove", (event) => {
+    magicCursor.style.left = event.clientX + "px";
+    magicCursor.style.top = event.clientY + "px";
+    if (Date.now() - lastSpark > 45) {
+      makeCursorSpark(event.clientX, event.clientY);
+      lastSpark = Date.now();
+    }
+  });
+
+  document.querySelectorAll("button, input, .message, .gallery img").forEach(el => {
+    el.addEventListener("mouseenter", () => magicCursor.classList.add("hover"));
+    el.addEventListener("mouseleave", () => magicCursor.classList.remove("hover"));
+  });
+}
+
+function makeCursorSpark(x, y) {
+  const spark = document.createElement("span");
+  spark.className = "cursor-spark";
+  spark.textContent = Math.random() > .5 ? "✦" : "✧";
+  spark.style.left = x + "px";
+  spark.style.top = y + "px";
+  document.body.appendChild(spark);
+  setTimeout(() => spark.remove(), 850);
+}
+
+// Hearts burst wherever the user clicks/taps
+document.addEventListener("click", (event) => {
+  for (let i = 0; i < 5; i++) {
+    const heart = document.createElement("span");
+    heart.className = "click-heart";
+    heart.textContent = ["💖", "✨", "💕", "🌸"][Math.floor(Math.random() * 4)];
+    heart.style.left = (event.clientX + (Math.random() - .5) * 55) + "px";
+    heart.style.top = (event.clientY + (Math.random() - .5) * 35) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 850);
+  }
+});
+
+// Extra floating stars in the background
+function addTwinkles() {
+  const symbols = ["✦", "✧", "✨", "⭐"];
+  for (let i = 0; i < 24; i++) {
+    const star = document.createElement("span");
+    star.className = "twinkle";
+    star.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.fontSize = (12 + Math.random() * 20) + "px";
+    star.style.animationDelay = (Math.random() * 5) + "s";
+    document.body.appendChild(star);
+  }
+}
+addTwinkles();
+
+// Add a surprise message that cycles through sweet wishes
+const surpriseLines = [
+  "You make every day brighter, dear sister! 🌷",
+  "Keep shining like the brightest star! ✨",
+  "Wishing you endless smiles and beautiful memories! 💗",
+  "You will always be my favourite superstar! 👑"
+];
+let surpriseIndex = 0;
+function showSweetSurprise() {
+  let target = document.getElementById("surpriseText");
+  if (!target) {
+    target = document.createElement("div");
+    target.id = "surpriseText";
+    const heading = document.querySelector("#mainContent .container h2");
+    if (heading) heading.insertAdjacentElement("afterend", target);
+    else document.querySelector("#mainContent .container").appendChild(target);
+  }
+  target.textContent = surpriseLines[surpriseIndex % surpriseLines.length];
+  surpriseIndex++;
+}
+
+</script>
+
+</body>
+</html>
